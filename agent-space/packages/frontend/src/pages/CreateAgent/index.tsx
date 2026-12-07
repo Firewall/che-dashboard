@@ -43,6 +43,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { ErrorAlert } from '@/components/ErrorAlert';
+import { HarnessIcon } from '@/components/HarnessIcon';
 import styles from '@/pages/CreateAgent/index.module.css';
 import { AGENT_TAB, buildAgentDetailsRoute } from '@/Routes';
 import { validateRepositoryUrl } from '@/services/agentFactory';
@@ -140,6 +141,11 @@ export function CreateAgent(): React.ReactElement {
                         ref={toggleRef}
                         isExpanded={isProvidersOpen}
                         isDisabled={isSubmitting}
+                        icon={
+                          selectedProvider !== undefined ? (
+                            <HarnessIcon providerId={selectedProvider.id} />
+                          ) : undefined
+                        }
                         onClick={() => setIsProvidersOpen(!isProvidersOpen)}
                         style={{ width: '500px', maxWidth: '100%' }}
                         data-testid="agent-provider-toggle"
@@ -152,7 +158,7 @@ export function CreateAgent(): React.ReactElement {
                       <SelectOption
                         key={provider.id}
                         value={provider.id}
-                        description={provider.description}
+                        icon={<HarnessIcon providerId={provider.id} />}
                         data-testid={`agent-provider-option-${provider.id}`}
                       >
                         {provider.name}

@@ -161,6 +161,7 @@ export class MockAgentClient {
     created.metadata.resourceVersion = String(++this.version);
     created.status = {
       phase: AgentPhase.STARTING,
+      message: 'Creating DevWorkspace and requesting OpenShell sandbox...',
       openshell: { sandbox: deriveSandboxName(name) },
     };
 
@@ -212,7 +213,11 @@ export class MockAgentClient {
     const agent = this.expectAgent(namespace, name);
 
     agent.spec.started = true;
-    agent.status = { ...agent.status, phase: AgentPhase.STARTING };
+    agent.status = {
+      ...agent.status,
+      phase: AgentPhase.STARTING,
+      message: 'Requesting OpenShell sandbox...',
+    };
     this.touch(agent);
     this.notify(namespace, { type: 'MODIFIED', agent: clone(agent) });
 
@@ -247,16 +252,31 @@ export class MockAgentClient {
     };
 
     step(this.timing.gatewayMs, () => {
+      const agent = this.agents.get(key(namespace, name));
+      if (!agent || agent.spec.started !== true) {
+        return;
+      }
+      const sandbox = this.sandboxOf(namespace, name);
       this.recordEvent(namespace, name, {
         uid: `${name}-gateway-${hex4()}`,
         reason: 'SandboxRequested',
-        message: `Sandbox ${this.sandboxOf(namespace, name)} requested from the OpenShell gateway.`,
+        message: `Sandbox ${sandbox} requested from the OpenShell gateway.`,
         lastTimestamp: new Date().toISOString(),
         reportingComponent: 'openshell-controller',
       });
+      agent.status = {
+        ...agent.status,
+        message: `Creating OpenShell sandbox ${sandbox} via gateway...`,
+      };
+      this.touch(agent);
+      this.notify(namespace, { type: 'MODIFIED', agent: clone(agent) });
     });
 
     step(this.timing.readyMs, () => {
+      const agent = this.agents.get(key(namespace, name));
+      if (!agent || agent.spec.started !== true) {
+        return;
+      }
       this.recordEvent(namespace, name, {
         uid: `${name}-ready-${hex4()}`,
         reason: 'SandboxReady',
@@ -264,6 +284,14 @@ export class MockAgentClient {
         lastTimestamp: new Date().toISOString(),
         reportingComponent: 'openshell-controller',
       });
+      agent.status = {
+        ...agent.status,
+        message: agent.spec.template.projects?.length
+          ? 'OpenShell sandbox ready. Injecting provider and cloning repository...'
+          : 'OpenShell sandbox ready. Injecting provider...',
+      };
+      this.touch(agent);
+      this.notify(namespace, { type: 'MODIFIED', agent: clone(agent) });
     });
 
     step(this.timing.clonedMs, () => {
@@ -282,7 +310,7 @@ export class MockAgentClient {
         lastTimestamp: new Date().toISOString(),
         reportingComponent: 'openshell-controller',
       });
-      agent.status = { ...agent.status, phase: AgentPhase.RUNNING };
+      agent.status = { ...agent.status, phase: AgentPhase.RUNNING, message: undefined };
       this.touch(agent);
       this.notify(namespace, { type: 'MODIFIED', agent: clone(agent) });
     });

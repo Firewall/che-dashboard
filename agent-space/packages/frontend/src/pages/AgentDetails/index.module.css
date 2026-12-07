@@ -7,7 +7,10 @@
 
 /* Tight padding all round: the agent session below is what the page is for. */
 .header {
-  padding: var(--pf-t--global--spacer--sm) var(--pf-t--global--spacer--md) 0;
+  --pf-v6-c-page__main-section--PaddingBlockStart: var(--pf-t--global--spacer--md);
+  --pf-v6-c-page__main-section--PaddingBlockEnd: var(--pf-t--global--spacer--xs);
+  --pf-v6-c-page__main-section--PaddingInlineStart: var(--pf-t--global--spacer--lg);
+  --pf-v6-c-page__main-section--PaddingInlineEnd: var(--pf-t--global--spacer--lg);
 }
 
 .title {
@@ -15,5 +18,8 @@
 }
 
 .body {
-  padding: 0 var(--pf-t--global--spacer--md);
+  --pf-v6-c-page__main-section--PaddingBlockStart: 0;
+  --pf-v6-c-page__main-section--PaddingBlockEnd: var(--pf-t--global--spacer--md);
+  --pf-v6-c-page__main-section--PaddingInlineStart: var(--pf-t--global--spacer--lg);
+  --pf-v6-c-page__main-section--PaddingInlineEnd: var(--pf-t--global--spacer--lg);
 }

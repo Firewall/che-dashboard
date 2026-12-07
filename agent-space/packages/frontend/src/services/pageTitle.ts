@@ -23,5 +23,5 @@ export const SECTION = {
 } as const;
 
 export function pageTitle(section: string): string {
-  return `${APP_TITLE}/${section}`;
+  return section;
 }

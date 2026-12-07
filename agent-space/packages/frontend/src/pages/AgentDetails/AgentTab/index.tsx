@@ -40,10 +40,10 @@ export function AgentTab({ agent }: Props): React.ReactElement {
   if (getAgentPhase(agent) === AgentPhase.STARTING) {
     return (
       <PageSection data-testid="agent-tab">
-        <EmptyState icon={Spinner} titleText="Starting the agent" headingLevel="h2">
+        <EmptyState icon={Spinner} titleText="Creating OpenShell sandbox" headingLevel="h2">
           <EmptyStateBody>
-            Waiting for the OpenShell sandbox and the repository clone. The session opens here when
-            the agent is running.
+            {agent.status?.message ??
+              'Waiting for the OpenShell sandbox and the repository clone. The session opens here when the agent is running.'}
           </EmptyStateBody>
         </EmptyState>
       </PageSection>

@@ -192,7 +192,7 @@ export function AgentDetails(): React.ReactElement {
   return (
     <>
       {/* One compact row, so the Agent tab's session gets the height. */}
-      <PageSection padding={{ default: 'noPadding' }} className={styles.header}>
+      <PageSection className={styles.header}>
         <Flex
           alignItems={{ default: 'alignItemsCenter' }}
           spaceItems={{ default: 'spaceItemsSm' }}
@@ -214,7 +214,11 @@ export function AgentDetails(): React.ReactElement {
             <AgentStatusLabel phase={phase} agent={agent} />
           </FlexItem>
           <FlexItem align={{ default: 'alignRight' }}>
-            <Flex spaceItems={{ default: 'spaceItemsSm' }} flexWrap={{ default: 'nowrap' }}>
+            <Flex
+              alignItems={{ default: 'alignItemsCenter' }}
+              spaceItems={{ default: 'spaceItemsSm' }}
+              flexWrap={{ default: 'nowrap' }}
+            >
               {getAvailableActions(phase).map(action => (
                 <FlexItem key={action}>
                   <Button
@@ -248,7 +252,7 @@ export function AgentDetails(): React.ReactElement {
         <ErrorAlert title="The action failed" error={actionError} onClose={clearError} />
       </PageSection>
 
-      <PageSection padding={{ default: 'noPadding' }} className={styles.body}>
+      <PageSection className={styles.body}>
         <Tabs activeKey={activeTab} onSelect={handleTabSelect} data-testid="agent-tabs">
           <Tab eventKey={AGENT_TAB.AGENT} title={AGENT_TAB.AGENT}>
             <AgentTab agent={agent} />

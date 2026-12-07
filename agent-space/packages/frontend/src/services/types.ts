@@ -104,6 +104,8 @@ export interface AgentSpec {
 
 export interface AgentStatus {
   phase?: AgentPhase;
+  /** Human-readable progress message while the sandbox is starting. */
+  message?: string;
   /** What the OpenShell controller reports about the sandbox. */
   openshell?: {
     /** Name of the sandbox the gateway provided, e.g. `dw-<name>-<4 hex>`. */
